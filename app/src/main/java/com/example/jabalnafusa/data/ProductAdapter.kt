@@ -1,0 +1,45 @@
+package com.example.jabalnafusa.ui
+
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import android.widget.TextView
+import androidx.recyclerview.widget.RecyclerView
+import com.example.jabalnafusa.R
+import com.example.jabalnafusa.data.ProductEntity
+
+class ProductAdapter :
+    RecyclerView.Adapter<ProductAdapter.ProductViewHolder>() {
+
+    private var products: List<ProductEntity> = emptyList()
+
+    fun submitList(list: List<ProductEntity>) {
+        products = list
+        notifyDataSetChanged()
+    }
+
+    class ProductViewHolder(itemView: View) :
+        RecyclerView.ViewHolder(itemView) {
+
+        val name: TextView = itemView.findViewById(R.id.txtName)
+        val price: TextView = itemView.findViewById(R.id.txtPrice)
+        val barcode: TextView = itemView.findViewById(R.id.txtBarcode)
+    }
+
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ProductViewHolder {
+        val view = LayoutInflater.from(parent.context)
+            .inflate(R.layout.item_product, parent, false)
+
+        return ProductViewHolder(view)
+    }
+
+    override fun onBindViewHolder(holder: ProductViewHolder, position: Int) {
+        val product = products[position]
+
+        holder.name.text = product.name
+        holder.price.text = "السعر: ${product.retail_price}"
+        holder.barcode.text = "باركود: ${product.barcode}"
+    }
+
+    override fun getItemCount(): Int = products.size
+}
